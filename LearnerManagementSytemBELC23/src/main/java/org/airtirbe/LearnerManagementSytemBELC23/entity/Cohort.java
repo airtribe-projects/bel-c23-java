@@ -18,11 +18,22 @@ public class Cohort {
     @ManyToMany
     private List<Learner> learners;
 
+    @ManyToOne
+    private Course course;
+
     public Cohort(Long cohortId, String cohortName, String cohortDescription, List<Learner> learners) {
         this.cohortId = cohortId;
         this.cohortName = cohortName;
         this.cohortDescription = cohortDescription;
         this.learners = learners;
+    }
+
+    public Cohort(Long cohortId, String cohortName, String cohortDescription, List<Learner> learners, Course course) {
+        this.cohortId = cohortId;
+        this.cohortName = cohortName;
+        this.cohortDescription = cohortDescription;
+        this.learners = learners;
+        this.course = course;
     }
 
     public Cohort() {
@@ -59,5 +70,13 @@ public class Cohort {
 
     public void setLearners(List<Learner> learners) {
         this.learners = learners;
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
     }
 }

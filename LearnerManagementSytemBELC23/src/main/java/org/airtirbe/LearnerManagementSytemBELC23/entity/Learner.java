@@ -1,5 +1,6 @@
 package org.airtirbe.LearnerManagementSytemBELC23.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
@@ -29,8 +30,9 @@ public class Learner {
     @NotEmpty
     private String learnerPhone;
 
-//    @ManyToMany(mappedBy = "learners")
-//    private List<Cohort> cohorts;
+    @ManyToMany(mappedBy = "learners")
+    @JsonIgnore
+    private List<Cohort> cohorts;
 
     public Learner(Long learnerId, String learnerName, String learnerEmail, String learnerPhone) {
         this.learnerId = learnerId;
@@ -38,14 +40,14 @@ public class Learner {
         this.learnerEmail = learnerEmail;
         this.learnerPhone = learnerPhone;
     }
-//
-//    public Learner(Long learnerId, String learnerName, String learnerEmail, String learnerPhone, List<Cohort> cohorts) {
-//        this.learnerId = learnerId;
-//        this.learnerName = learnerName;
-//        this.learnerEmail = learnerEmail;
-//        this.learnerPhone = learnerPhone;
-//        this.cohorts = cohorts;
-//    }
+
+    public Learner(Long learnerId, String learnerName, String learnerEmail, String learnerPhone, List<Cohort> cohorts) {
+        this.learnerId = learnerId;
+        this.learnerName = learnerName;
+        this.learnerEmail = learnerEmail;
+        this.learnerPhone = learnerPhone;
+        this.cohorts = cohorts;
+    }
 
     public Learner() {
 
@@ -83,11 +85,11 @@ public class Learner {
         this.learnerPhone = learnerPhone;
     }
 
-//    public List<Cohort> getCohorts() {
-//        return cohorts;
-//    }
-//
-//    public void setCohorts(List<Cohort> cohorts) {
-//        this.cohorts = cohorts;
-//    }
+    public List<Cohort> getCohorts() {
+        return cohorts;
+    }
+
+    public void setCohorts(List<Cohort> cohorts) {
+        this.cohorts = cohorts;
+    }
 }

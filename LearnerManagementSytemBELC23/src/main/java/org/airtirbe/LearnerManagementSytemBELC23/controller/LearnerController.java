@@ -2,11 +2,11 @@ package org.airtirbe.LearnerManagementSytemBELC23.controller;
 
 import jakarta.validation.Valid;
 import org.airtirbe.LearnerManagementSytemBELC23.entity.Learner;
+import org.airtirbe.LearnerManagementSytemBELC23.entity.LearnerCohortDTO;
 import org.airtirbe.LearnerManagementSytemBELC23.entity.LearnerDTO;
 import org.airtirbe.LearnerManagementSytemBELC23.exception.LearnerNotFoundException;
 import org.airtirbe.LearnerManagementSytemBELC23.service.LearnerManagementService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,8 +28,9 @@ public class LearnerController {
     }
 
     @GetMapping("/learners")
-    public List<Learner> fetchLearnersByName(@RequestParam(required = false) String learnerName, @RequestParam(required = false) Long learnerId) throws LearnerNotFoundException {
-        return _learnerManagementService.fetchLearnerByCustomQuery(learnerName, learnerId);
+    public List<LearnerCohortDTO> fetchLearnersByName(@RequestParam(required = false) String learnerName, @RequestParam(required = false) Long learnerId) throws LearnerNotFoundException {
+        List<Learner> fetchedLearners = _learnerManagementService.fetchLearnerByCustomQuery(learnerName, learnerId);
+        return _learnerManagementService.convertLearnersToDto(fetchedLearners);
     }
     // dispatcher serverlet needs to handle the LearnerNotFoundException and return a proper http response
 }

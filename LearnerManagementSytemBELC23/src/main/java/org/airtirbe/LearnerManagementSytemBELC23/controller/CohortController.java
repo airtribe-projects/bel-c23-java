@@ -1,6 +1,8 @@
 package org.airtirbe.LearnerManagementSytemBELC23.controller;
 
 import org.airtirbe.LearnerManagementSytemBELC23.entity.Cohort;
+import org.airtirbe.LearnerManagementSytemBELC23.entity.CohortLearnerMappingResponse;
+import org.airtirbe.LearnerManagementSytemBELC23.entity.LearnerListBody;
 import org.airtirbe.LearnerManagementSytemBELC23.exception.CohortNotFoundException;
 import org.airtirbe.LearnerManagementSytemBELC23.exception.LearnerNotFoundException;
 import org.airtirbe.LearnerManagementSytemBELC23.service.LearnerManagementService;
@@ -33,4 +35,19 @@ public class CohortController {
         }
         return _learnerManagementService.assignLearnerToCohort(cohortId, learnerId);
     }
+
+    @PostMapping("/cohorts/{cohortId}/learners")
+    public CohortLearnerMappingResponse assignLearnersToCohort(@PathVariable Long cohortId,
+                                                               @RequestBody LearnerListBody learners) throws CohortNotFoundException {
+        List<Long> learnerIds = learners.getLearnerIds();
+        return _learnerManagementService.assignLearnersToCohort(cohortId, learnerIds);
+    }
 }
+
+// /cohorts/1/learners
+// -> body [1,2,3,4,2000]
+// 2000 does not exist
+// 1,2 _> already mapped
+// 3,4
+// tell the user -> 1,2,3,4 gort mapped
+// 2000 as learner id does not exist
