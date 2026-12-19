@@ -7,9 +7,13 @@ import org.airtirbe.LearnerManagementSytemBELC23.repository.CohortRepository;
 import org.airtirbe.LearnerManagementSytemBELC23.repository.CourseRepository;
 import org.airtirbe.LearnerManagementSytemBELC23.repository.LearnerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class LearnerManagementService {
@@ -141,5 +145,45 @@ public class LearnerManagementService {
 
     public Course createCourse(Course course) {
         return _courseRepository.save(course);
+    }
+
+    public CohortLearnerMappingResponse createAndAssignLearners(Long cohortId, List<Learner> passedLearners) throws CohortNotFoundException {
+        Optional<Cohort> cohortOptional = _cohortRepository.findById(cohortId);
+        if (cohortOptional.isEmpty()) {
+            throw new CohortNotFoundException("Cohort with id " + cohortId + " not found");
+        }
+
+//        for (Learner learner : passedLearners) {
+//            Learner savedLearner = _learnerRepository.save(learner);
+//        }
+        Cohort fetchedCohort = cohortOptional.get();
+        fetchedCohort.getLearners().addAll(passedLearners);
+        _cohortRepository.save(fetchedCohort);
+        return new CohortLearnerMappingResponse(fetchedCohort.getCohortId(), fetchedCohort.getCohortName(), fetchedCohort.getCohortDescription(),
+                new ArrayList<>(), new ArrayList<>(), passedLearners.stream().map(Learner::getLearnerId).collect(Collectors.toList()));
+
+        // learner does not exist -> create learner
+        // learner exists -> check if relationship exists
+           // relationship exists -> you do nothing
+           // relationship does not exist -> you create the relationship
+
+    }
+
+    public Page<Cohort> getAllPaginatedCohorts(int pageNumber, int pageSize, String sortBy, String sortDir) throws CohortNotFoundException {
+        Sort.Direction direction = sortDir.equalsIgnoreCase("asc") ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort sort = Sort.by(direction, sortBy);
+        Pageable pageable = Pageable.ofSize(pageSize).withPage(pageNumber);
+        pageable.getSortOr(sort);
+
+
+        Page<Cohort> page = _cohortRepository.findAll(pageable);
+
+        if (pageNumber > 0 && pageNumber >= page.getTotalPages()) {
+            throw new CohortNotFoundException("No cohorts with the asked page number are available");
+        }
+
+        return page;
+        // select * from cohort limit 10 offset 0 sort By cohortId asc;
+        // select * from cohort limit 10 offset 10 sort By cohortId asc;
     }
 }

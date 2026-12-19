@@ -21,7 +21,3 @@ public interface LearnerRepository extends JpaRepository<Learner, Long> {
     @NativeQuery("SELECT * FROM learner WHERE learner_name = ?1")
     public List<Learner> findByLearnerNameNative(String learnerName);
 }
-
-
-//Javba function name -> SQL query
-

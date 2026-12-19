@@ -15,7 +15,7 @@ public class Cohort {
 
     private String cohortDescription;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL)
     private List<Learner> learners;
 
     @ManyToOne

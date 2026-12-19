@@ -1,8 +1,6 @@
 package org.airtirbe.LearnerManagementSytemBELC23.controller;
 
-import org.airtirbe.LearnerManagementSytemBELC23.entity.Cohort;
-import org.airtirbe.LearnerManagementSytemBELC23.entity.CohortLearnerMappingResponse;
-import org.airtirbe.LearnerManagementSytemBELC23.entity.LearnerListBody;
+import org.airtirbe.LearnerManagementSytemBELC23.entity.*;
 import org.airtirbe.LearnerManagementSytemBELC23.exception.CohortNotFoundException;
 import org.airtirbe.LearnerManagementSytemBELC23.exception.LearnerNotFoundException;
 import org.airtirbe.LearnerManagementSytemBELC23.service.LearnerManagementService;
@@ -36,11 +34,18 @@ public class CohortController {
         return _learnerManagementService.assignLearnerToCohort(cohortId, learnerId);
     }
 
+//    @PostMapping("/cohorts/{cohortId}/learners")
+//    public CohortLearnerMappingResponse assignLearnersToCohort(@PathVariable Long cohortId,
+//                                                               @RequestBody LearnerListBody learners) throws CohortNotFoundException {
+//        List<Long> learnerIds = learners.getLearnerIds();
+//        return _learnerManagementService.assignLearnersToCohort(cohortId, learnerIds);
+//    }
+
     @PostMapping("/cohorts/{cohortId}/learners")
-    public CohortLearnerMappingResponse assignLearnersToCohort(@PathVariable Long cohortId,
-                                                               @RequestBody LearnerListBody learners) throws CohortNotFoundException {
-        List<Long> learnerIds = learners.getLearnerIds();
-        return _learnerManagementService.assignLearnersToCohort(cohortId, learnerIds);
+    public CohortLearnerMappingResponse assignAndCreateLearnersToCohort(@PathVariable Long cohortId,
+                                                                        @RequestBody LearnerObjBody learners) throws CohortNotFoundException {
+        List<Learner> passedLearners = learners.getLearners();
+        return _learnerManagementService.createAndAssignLearners(cohortId, passedLearners);
     }
 }
 
